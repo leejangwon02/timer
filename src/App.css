@@ -1,0 +1,218 @@
+:root{
+  --bg:#0b1020;
+  --card:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.62);
+  --accent:rgba(124,92,255,.95);
+  --danger:rgba(239,68,68,.95);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial;
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(124,92,255,.25), transparent 60%),
+    radial-gradient(800px 520px at 80% 10%, rgba(34,197,94,.18), transparent 60%),
+    var(--bg);
+  color:var(--text);
+}
+
+.wrap{
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+.header{
+  display:flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.header h1{
+  margin:0;
+  font-size: 28px;
+  letter-spacing:-.3px;
+}
+.header p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size: 13px;
+}
+
+.toolbar{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 12px;
+}
+
+.fileBtn input{ display:none; }
+
+.toast{
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.20);
+  color: rgba(255,255,255,.85);
+  font-size: 13px;
+}
+
+.error{
+  color: rgba(255,120,120,.95);
+  font-size: 12px;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin: 10px 0 14px;
+}
+@media (max-width: 720px){
+  .buttons{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.uniBtn{
+  border:1px solid var(--border);
+  background: rgba(0,0,0,.18);
+  border-radius: 18px;
+  padding: 14px 14px;
+  cursor:pointer;
+  text-align:left;
+  transition: transform .08s ease;
+}
+.uniBtn:hover{ transform: translateY(-1px); }
+.uniEmoji{ font-size: 28px; }
+.uniName{ margin-top: 8px; font-weight:800; }
+.uniTime{ margin-top: 4px; color:var(--muted); font-size: 13px; }
+
+.card{
+  border:1px solid var(--border);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.topRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.chip{
+  display:inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  font-weight:700;
+  font-size: 12px;
+}
+.phase{
+  font-size: 12px;
+  color: var(--muted);
+}
+.phase.running{ color: rgba(255,255,255,.85); }
+.phase.paused{ color: rgba(255,255,255,.70); }
+.phase.done{ color: rgba(255,255,255,.75); }
+
+.miniMuted{ color: var(--muted); font-size: 12px; }
+.muted{ color: var(--muted); }
+
+.ringBox{
+  position: relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding: 18px 0 8px;
+}
+
+.ring{ transform: rotate(-90deg); }
+
+.ringBg{
+  fill:none;
+  stroke: rgba(255,255,255,.10);
+  stroke-width: 16;
+}
+.ringFg{
+  fill:none;
+  stroke: rgba(124,92,255,.95);
+  stroke-width: 16;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .2s linear;
+}
+
+.center{
+  position:absolute;
+  text-align:center;
+  transform: translateY(2px);
+}
+
+.time{
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.sub{
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint{
+  margin-top: 6px;
+  color: rgba(255,255,255,.45);
+  font-size: 12px;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top: 14px;
+}
+
+.btn{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor:pointer;
+  font-weight: 800;
+}
+.btn.primary{
+  background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+  border-color: rgba(124,92,255,.55);
+}
+.btn.ghost{ background: rgba(255,255,255,.03); }
+.btn.danger{
+  background: rgba(239,68,68,.18);
+  border-color: rgba(239,68,68,.35);
+}
+
+.footer{
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+code{
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.18);
+}

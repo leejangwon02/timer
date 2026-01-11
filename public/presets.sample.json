@@ -1,0 +1,5 @@
+[
+  { "name": "서울대", "minutes": 90, "emoji": "🏛️" },
+  { "name": "연세대", "minutes": 180, "emoji": "🏫" },
+  { "name": "고려대", "minutes": 120, "emoji": "🎓" }
+]
